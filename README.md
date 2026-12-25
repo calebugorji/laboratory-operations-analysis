@@ -1,172 +1,174 @@
-Laboratory Operations Performance Analysis
+# Laboratory Operations Performance Analysis
 
-Healthcare Data Analytics Project Using PostgreSQL and Power BI
+### Healthcare Data Analytics Project Using PostgreSQL, SQL and Power BI
 
-Project Overview
+## 1. Project Overview
 
 This project analyses synthetic laboratory specimen records to investigate turnaround time, specimen rejection patterns and operational delays.
 
-The objective is to demonstrate how healthcare operational data can be analysed using SQL and transformed into actionable insights through Power BI.
+The objective is to demonstrate how healthcare operational data can be analysed using SQL and transformed into meaningful, actionable insights through Power BI.
 
-Business Questions
+By examining laboratory performance indicators, the project highlights potential operational bottlenecks and areas requiring further investigation.
 
-The project investigates:
+## 2. Business Problem
 
-What is the average laboratory turnaround time?
+Laboratories process different types of specimens across multiple collection sites and shifts. Monitoring turnaround time, rejection rates and verification delays is important for understanding operational performance.
 
-Which test groups experience the longest turnaround times?
+This project explores laboratory operational data to identify performance patterns and highlight areas where operational improvements may be needed.
 
-Which collection sites have the highest turnaround times?
+## 3. Project Objectives and Business Questions
 
-What are the most common specimen rejection reasons?
+The analysis addresses the following questions:
 
-Which collection site has the highest rejection rate?
+1. What is the average laboratory turnaround time?
+2. Which test groups experience the longest turnaround times?
+3. Which collection sites have the highest turnaround times?
+4. What are the most common specimen rejection reasons?
+5. Which collection site has the highest rejection rate?
+6. How many specimens take more than six hours to verify?
+7. Do urgent or routine specimens experience higher delay rates?
+8. Which shifts record the highest number of delayed specimens?
 
-How many specimens take more than six hours to verify?
+## 4. Tools and Technologies
 
-Do urgent or routine specimens experience higher delay rates?
+- **PostgreSQL:** Database management and querying.
+- **SQL:** Data quality assessment, data analysis and business insights.
+- **Power BI:** Interactive dashboard development and data visualization.
+- **DAX:** Creation of analytical measures and KPIs.
+- **Microsoft Excel:** Dataset inspection and preparation.
 
-Which shifts contribute the most delayed specimens?
-
-Tools Used
-
-PostgreSQL
-
-SQL
-
-Power BI
-
-DAX
-
-Microsoft Excel
-
-Dataset
+## 5. Dataset Description
 
 The project uses 300 synthetic laboratory specimen records.
 
-Key fields include specimen ID, collection site, test group, shift, priority, received timestamp, verified timestamp, final status and rejection reason.
+Key dataset fields include:
 
-No real patient data was used.
+- Specimen ID
+- Collection Site
+- Test Group
+- Shift
+- Priority
+- Received Timestamp
+- Verified Timestamp
+- Final Status
+- Rejection Reason
 
-Key Findings
+**Data privacy:** No real patient records or personally identifiable patient information were used.
 
-Metric
+## 6. Key Performance Indicators
 
-Result
+| Metric | Result |
+|---|---:|
+| Total Specimens | 300 |
+| Verified Specimens | 268 |
+| Rejected Specimens | 21 |
+| Pending Specimens | 11 |
+| Rejection Rate | 7.00% |
+| Average Turnaround Time | 162.18 minutes |
+| Delayed Specimens | 35 |
+| Delay Rate | 13.06% |
 
-Total specimens
+## 7. Key Findings and Insights
 
-300
+### Turnaround Time Analysis
 
-Verified specimens
+- Overall average turnaround time was 162.18 minutes.
+- Microbiology recorded the highest average turnaround time at 402.85 minutes.
+- Clinical Chemistry recorded the lowest average turnaround time at 98.85 minutes.
+- Main Laboratory recorded the highest average turnaround time among collection sites at 180.16 minutes.
 
-268
+### Specimen Rejection Analysis
 
-Rejected specimens
+- Overall specimen rejection rate was 7.00%.
+- North Collection Centre recorded the highest rejection rate at 11.27%.
+- Haemolysed specimens were the most common rejection reason.
+- Haematology recorded the highest rejection count among test groups.
 
-21
+### Delay Analysis
 
-Pending specimens
+- 35 verified specimens exceeded the six-hour analytical threshold.
+- Overall delay rate was 13.06%.
+- Routine specimens recorded a higher delay rate (14.15%) than urgent specimens (8.93%).
+- Morning shift recorded the highest number of delayed specimens (13).
 
-11
+## 8. Power BI Dashboard
 
-Rejection rate
+The interactive Power BI dashboard contains two pages.
 
-7.00%
+### Page 1: Laboratory Operations Performance
 
-Average TAT
+This page provides an overview of laboratory operational performance through:
 
-162.18 minutes
+- Laboratory performance KPIs.
+- Average turnaround time by test group.
+- Average turnaround time by collection site.
+- Average turnaround time by shift.
+- Specimen rejection analysis.
+- Rejection rate by collection site.
 
-Delayed specimens
+### Page 2: Turnaround Time and Delay Monitoring
 
-35
+This page focuses on specimen verification delays through:
 
-Delay rate
+- Delayed specimens by test group.
+- Delayed specimens by shift.
+- Delay rate by priority.
+- Priority-based performance table.
 
-13.06%
+## 9. Business Recommendations
 
-Important Insights
+Based on the findings, the following areas deserve further investigation:
 
-Microbiology recorded the highest average turnaround time at 402.85 minutes.
+1. **Microbiology turnaround time:** Investigate workflow stages and operational factors contributing to prolonged turnaround times.
 
-North Collection Centre recorded the highest rejection rate at 11.27%.
+2. **North Collection Centre:** Review specimen collection, handling and transportation practices to understand its higher rejection rate.
 
-Haemolysed specimens were the most common rejection reason.
+3. **Specimen quality:** Strengthen specimen collection and handling practices to reduce haemolysis and other preventable rejection causes.
 
-Routine specimens had a higher delay rate (14.15%) than urgent specimens (8.93%).
+4. **Urgent specimen monitoring:** Continue monitoring urgent specimen delays to ensure priority workflows remain effective.
 
-Morning shift recorded the highest number of delayed specimens.
+5. **Shift workload distribution:** Investigate staffing levels, workload and operational processes across shifts, particularly the morning shift.
 
-Project Structure
+## 10. Project Structure
 
-Laboratory_Operations_Analysis/
+```text
+laboratory-operations-analysis/
 │
 ├── Dataset/
 │   └── lab_specimens_practice.csv
 │
 ├── SQL/
-│   ├── 01_Data_Quality.sql
-│   ├── 02_Turnaround_Time.sql
-│   ├── 03_Specimen_Rejection.sql
-│   └── 04_Delay_Analysis.sql
+│   ├── Data_Quality.sql
+│   ├── Turnaround_Time.sql
+│   ├── Specimen_Rejection.sql
+│   └── Delay_Analysis.sql
 │
 ├── PowerBI/
-│   └── Laboratory_Operations_Dashboard.pbix
+│   └── LABORATORY OPERATIONS PERFORMANCE DASHBOARD.pbix
 │
 ├── Documentation/
 │   └── Project_Report.pdf
 │
 └── README.md
+```
 
-Dashboard
+## 11. Project Limitations
 
-The Power BI dashboard contains two pages:
+- The project uses synthetic data and does not represent actual laboratory performance.
+- The dataset contains only 300 records.
+- The six-hour delay threshold is an analytical benchmark adopted for this project, not an established clinical service-level agreement.
+- Observed patterns identify areas for investigation but do not establish the root causes of operational delays or specimen rejection.
 
-Page 1: Laboratory Operations Performance
+## 12. Conclusion
 
-Laboratory KPIs
+This project demonstrates how SQL and Power BI can be applied to healthcare operational data to monitor laboratory performance, identify patterns and generate actionable business insights.
 
-Average turnaround time by test group
+It also demonstrates the value of combining healthcare domain knowledge with data analytics to support operational decision-making.
 
-Average turnaround time by collection site
+## 13. Author
 
-Average turnaround time by shift
-
-Specimen rejection analysis
-
-Page 2: Turnaround Time and Delay Monitoring
-
-Delayed specimens by test group
-
-Delayed specimens by shift
-
-Delay rate by priority
-
-Priority-based performance table
-
-Business Recommendations
-
-Investigate prolonged Microbiology turnaround times.
-
-Review specimen collection and handling practices at North Collection Centre.
-
-Strengthen measures to prevent haemolysed specimens.
-
-Monitor delays affecting urgent specimens.
-
-Review workload distribution across laboratory shifts.
-
-Limitations
-
-This project uses synthetic data and its findings should not be interpreted as actual laboratory performance.
-
-The six-hour delay threshold is used as an analytical benchmark for this project.
-
-Author
-
-Caleb Chukwuebuka Ugorji
+**Caleb Chukwuebuka Ugorji**
 
 Healthcare Data Analytics | Medical Laboratory Science | SQL | Power BI
 
-GitHub: https://github.com/calebugorji
+GitHub: `calebugorji`
