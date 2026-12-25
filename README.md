@@ -94,6 +94,13 @@ Key dataset fields include:
 ## 8. Power BI Dashboard
 
 The interactive Power BI dashboard contains two pages.
+### Page 1: Laboratory Operations Performance
+
+![Laboratory Operations Performance Dashboard](Images/laboratory-performance.png)
+
+### Page 2: Turnaround Time and Delay Monitoring
+
+![Turnaround Time and Delay Monitoring Dashboard](Images/turnaround-time-delay.png)
 
 ### Page 1: Laboratory Operations Performance
 
